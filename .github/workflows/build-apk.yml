@@ -20,8 +20,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleDebug --no-daemon --max-workers=2
+        env:
+          GRADLE_OPTS: -Xmx3g -Dorg.gradle.jvmargs=-Xmx3g
 
       - name: Create release with APK
         uses: softprops/action-gh-release@v2
