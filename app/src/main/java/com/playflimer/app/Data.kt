@@ -16,7 +16,7 @@ fun JSONArray?.objects() = if (this == null) emptyList() else (0 until length())
 fun JSONObject.toTitle() = Title(text("subject_id", "id"), text("title"), text("cover", "poster"),
     text("year", "release_date").take(4), text("imdb_rating", "rating"))
 
-private const val DEFAULT_BASE = "https://playflimer-api.vercel.app"
+internal const val DEFAULT_BASE = "https://playflimer-api.vercel.app"
 
 class Store(context: Context) {
     private val p = context.getSharedPreferences("playflimer", Context.MODE_PRIVATE)
